@@ -150,6 +150,36 @@ ABSIDE_CACHE_ENABLED=true
 
 See individual server documentation for specific configuration options.
 
+## 📚 Knowledge Base Pipeline
+
+Abside includes a standalone pipeline for automatically generating design pattern cards from documents.
+
+### Quick Start
+
+```bash
+# Process a document (PDF, Markdown, DOCX, TXT)
+python -m pipeline.main examples/sample-pattern-document.md
+
+# The pipeline will:
+# 1. Extract text from the document
+# 2. Use an LLM to extract structured pattern information
+# 3. Generate a standardized markdown card
+# 4. Save it to the knowledge base
+```
+
+### Features
+
+- **Multi-format support**: PDF, Markdown, DOCX, TXT
+- **LLM integration**: OpenAI, Anthropic, or manual mode
+- **Standardized output**: Consistent markdown format
+- **Automatic integration**: Generated cards are immediately available in the MCP server
+
+### Documentation
+
+- **Quick Start**: See [PIPELINE_QUICKSTART.md](PIPELINE_QUICKSTART.md)
+- **Full Documentation**: See [src/pipeline/README.md](src/pipeline/README.md)
+- **Example Document**: See [examples/sample-pattern-document.md](examples/sample-pattern-document.md)
+
 ## 🛠️ Development
 
 ### Project Structure
@@ -157,16 +187,24 @@ See individual server documentation for specific configuration options.
 ```
 Abside/
 ├── src/
-│   └── abside/
-│       ├── servers/          # Individual MCP servers
-│       │   ├── pattern/
-│       │   ├── architecture/
-│       │   └── quality/
-│       ├── common/           # Shared utilities
-│       └── patterns/         # Pattern library
-├── tests/                    # Test suite
-├── docs/                     # Documentation
-├── examples/                 # Usage examples
+│   ├── servers/                    # MCP Servers
+│   │   ├── design_patterns_mcp/   # Design patterns server
+│   │   │   ├── main.py
+│   │   │   ├── tools.py           # Human-in-the-loop tools
+│   │   │   ├── resources.py       # Pattern library loader
+│   │   │   ├── prompts.py         # Expert prompts
+│   │   │   └── resources/         # Pattern markdown files
+│   │   └── abside_mcp/            # Main aggregator server
+│   │       └── main.py
+│   └── pipeline/                   # Knowledge base pipeline
+│       ├── main.py                # Pipeline entry point
+│       ├── document_processor.py  # Document extraction
+│       ├── llm_extractor.py       # LLM-based extraction
+│       ├── pattern_generator.py   # Card generation
+│       └── README.md              # Pipeline documentation
+├── examples/                       # Usage examples
+│   └── sample-pattern-document.md
+├── PIPELINE_QUICKSTART.md         # Quick start guide
 └── README.md
 ```
 
