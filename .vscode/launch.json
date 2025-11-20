@@ -1,0 +1,166 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        // ========== MCP SERVERS ==========
+        {
+            "name": "🚀 MCP: Design Patterns (uv run)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "uvx",
+            "args": [
+                "fastmcp",
+                "run",
+                "src/servers/design_patterns_mcp/main.py"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "justMyCode": false
+        },
+        {
+            "name": "🚀 MCP: Abside Main (uv run)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "uvx",
+            "args": [
+                "fastmcp",
+                "run",
+                "src/servers/abside_mcp/main.py"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "justMyCode": false
+        },
+        {
+            "name": "MCP: Design Patterns (Python)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.servers.design_patterns_mcp.main",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            },
+            "justMyCode": false
+        },
+        {
+            "name": "MCP: Abside Main (Python)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.servers.abside_mcp.main",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            },
+            "justMyCode": false
+        },
+        
+        // ========== PIPELINE TESTING ==========
+        {
+            "name": "🔧 Pipeline: List Patterns",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.pipeline.main",
+            "args": [
+                "--list-patterns"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            },
+            "justMyCode": false
+        },
+        {
+            "name": "🔧 Pipeline: Test Sample Document (Manual)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.pipeline.main",
+            "args": [
+                "examples/sample-pattern-document.md",
+                "--llm",
+                "manual"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            },
+            "justMyCode": false
+        },
+        {
+            "name": "🔧 Pipeline: Test with OpenAI",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.pipeline.main",
+            "args": [
+                "${input:documentPath}",
+                "--llm",
+                "openai"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src",
+                "OPENAI_API_KEY": "${env:OPENAI_API_KEY}"
+            },
+            "justMyCode": false
+        },
+        {
+            "name": "🔧 Pipeline: Test with Groq",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.pipeline.main",
+            "args": [
+                "${input:documentPath}",
+                "--llm",
+                "groq"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src",
+                "GROQ_API_KEY": "${env:GROQ_API_KEY}",
+                "GROQ_MODEL": "${env:GROQ_MODEL}"
+            },
+            "justMyCode": false
+        },
+        {
+            "name": "🔧 Pipeline: Custom Document (Manual)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.pipeline.main",
+            "args": [
+                "${input:documentPath}",
+                "--llm",
+                "manual",
+                "--overwrite"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            },
+            "justMyCode": false
+        },
+        
+        // ========== LEGACY / DIRECT ==========
+        {
+            "name": "Main Entry Point",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "justMyCode": true
+        }
+    ],
+    "inputs": [
+        {
+            "id": "documentPath",
+            "type": "promptString",
+            "description": "Path to the document to process",
+            "default": "examples/sample-pattern-document.md"
+        }
+    ]
+}
